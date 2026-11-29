@@ -41,12 +41,12 @@ namespace Energy {
             DayTotal lDayTotal = new DayTotal(0, 0, 0);
             DayTotal lDayTotalMonth;
             DisplayLine lDisplayLine;
-            double lLastBattery;
-            int lMaxBattery;
+//            double lLastBattery;
+//            int lMaxBattery;
 
             lDataLines = Data.getInstance.xExtData.xLines;
-            lLastBattery = 0;
-            lMaxBattery = Data.getInstance.xSituations.xSelectedSituation.xBattery;
+//            lLastBattery = 0;
+//            lMaxBattery = Data.getInstance.xSituations.xSelectedSituation.xBatteryOld;
             mMonthTotals.Clear();
             mDayTotals.Clear();
             if (lDataLines.Count > 0) {
@@ -75,8 +75,9 @@ namespace Energy {
                         lDayTotal = new DayTotal(lYear, lMonth, lDay);
                         mDayTotals.Add(lDayTotal);
                     }
-                    lDisplayLine = new DisplayLine(lDataLine, lMaxBattery, lLastBattery);
-                    lLastBattery = lDisplayLine.xBattery;
+//                    lDisplayLine = new DisplayLine(lDataLine, lMaxBattery, lLastBattery);
+                    lDisplayLine = new DisplayLine(lDataLine);
+//                    lLastBattery = lDisplayLine.xBattery;
                     mDisplayLines.Add(lDisplayLine);
                     lMonthTotal.xAddLine(lDisplayLine);
                     lMonthTotalYear.xAddLine(lDisplayLine);

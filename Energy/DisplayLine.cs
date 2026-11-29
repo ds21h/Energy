@@ -185,10 +185,17 @@ namespace Energy {
             }
         }
 
-        internal DisplayLine(DataLine pDataLine, int pMaxBattery, double pLastBattery) {
+/*        internal DisplayLine(DataLine pDataLine, int pMaxBattery, double pLastBattery) {
             mDataLine = pDataLine;
             sGetResortPrice();
             sCalculateBattery(pMaxBattery, pLastBattery);
+            sCalculatePrices();
+        } */
+
+        internal DisplayLine(DataLine pDataLine) {
+            mDataLine = pDataLine;
+            sGetResortPrice();
+            sCalculateBattery();
             sCalculatePrices();
         }
 
@@ -223,24 +230,33 @@ namespace Energy {
             }
         }
 
-        private void sCalculateBattery(int pMaxBattery, double pLastBattery) {
-            double lBattery;
+/*        private void sCalculateBattery(int pMaxBattery, double pLastBattery) {
+            double lBatteryOld;
 
-            lBattery = pLastBattery + mDataLine.xProduced;
-            if (lBattery > pMaxBattery) {
-                mNetProduced = lBattery - pMaxBattery;
-                lBattery = pMaxBattery;
+            lBatteryOld = pLastBattery + mDataLine.xProduced;
+            if (lBatteryOld > pMaxBattery) {
+                mNetProduced = lBatteryOld - pMaxBattery;
+                lBatteryOld = pMaxBattery;
             } else {
                 mNetProduced = 0;
             }
-            lBattery -= mDataLine.xConsumed;
-            if (lBattery < 0) {
-                mNetConsumed = -lBattery;
-                lBattery = 0;
+            lBatteryOld -= mDataLine.xConsumed;
+            if (lBatteryOld < 0) {
+                mNetConsumed = -lBatteryOld;
+                lBatteryOld = 0;
             } else {
                 mNetConsumed = 0;
             }
-            mBattery = lBattery;
+            mBattery = lBatteryOld;
+        } */
+
+        private void sCalculateBattery() {
+            Battery lBattery;
+
+            lBattery = Data.getInstance.xSituations.xSelectedSituation.xBattery;
+            mNetProduced = lBattery.xCharge(mDataLine.xProduced);
+            mNetConsumed = lBattery.xDisCharge(mDataLine.xConsumed);
+            mBattery = lBattery.xCurrentCharge;
         }
 
         private void sGetResortPrice() {

@@ -203,7 +203,7 @@ namespace Energy {
         }
 
         private void udBattery_ValueChanged(object sender, RoutedPropertyChangedEventArgs<object> e) {
-            Data.getInstance.xSituations.xSelectedSituation.xBattery = udBattery?.Value ?? 0;
+            Data.getInstance.xSituations.xSelectedSituation.xBatteryCap = udBattery?.Value ?? 0;
             sCalculate();
         }
 
@@ -248,7 +248,10 @@ namespace Energy {
                 Data.getInstance.xLoadSituation(cmbFile.SelectedItem.ToString() ?? string.Empty);
                 mSetSituation = true;
                 chkBusiness.IsChecked = Data.getInstance.xSituations.xSelectedSituation.xBusiness;
-                udBattery.Value = Data.getInstance.xSituations.xSelectedSituation.xBattery;
+//                udBattery.Value = Data.getInstance.xSituations.xSelectedSituation.xBatteryOld;
+                udBattery.Value = (int)Data.getInstance.xSituations.xSelectedSituation.xBattery.xCapacity;
+                txtEffCharge.Text = Data.getInstance.xSituations.xSelectedSituation.xBattery.xEfficiencyCharge.ToString();
+                txtEffDischarge.Text = Data.getInstance.xSituations.xSelectedSituation.xBattery.xEfficiencyDischarge.ToString();
                 if (cmbProvider.Items.Count > 0) {
                     lPresent = false;
                     foreach (var bItem in cmbProvider.Items) {
@@ -336,6 +339,57 @@ namespace Energy {
                 sRefresh();
             }
             lFrmNew.Close();
+        }
+
+        private void txtEffDischarge_TextChanged(object pSender, TextChangedEventArgs e) {
+            int lValue;
+
+            lValue = sCheckEfficienty(txtEffDischarge.Text);
+            if (lValue > 0) {
+                Data.getInstance.xSituations.xSelectedSituation.xEfficiencyDischarge = lValue;
+                sCalculate();
+            }
+            if (lValue < 0) {
+                txtEffDischarge.Text = Data.getInstance.xSituations.xSelectedSituation.xBattery.xEfficiencyDischarge.ToString();
+            }
+        }
+
+        private void txtEffCharge_TextChanged(object sender, TextChangedEventArgs e) {
+            int lValue;
+
+            lValue = sCheckEfficienty(txtEffCharge.Text);
+            if (lValue > 0) {
+                Data.getInstance.xSituations.xSelectedSituation.xEfficiencyCharge = lValue;
+                sCalculate();
+            }
+            if (lValue < 0) {
+                txtEffCharge.Text = Data.getInstance.xSituations.xSelectedSituation.xBattery.xEfficiencyCharge.ToString();
+            }
+        }
+
+        private int sCheckEfficienty(string pText) {
+            int lValue;
+            int lResult;
+
+            lValue = 0;
+            if (string.IsNullOrEmpty(pText)) {
+                lResult = 0;
+            } else {
+                if (int.TryParse(pText, out lValue)) {
+                    if (lValue > 50 && lValue <= 100) {
+                        lResult = lValue;
+                    } else {
+                        lResult = 0;
+                    }
+                } else {
+                    lResult = -1;
+                }
+            }
+            return lResult;
+        }
+
+        private void txtEffCharge_LostFocus(object sender, RoutedEventArgs e) {
+            txtEffCharge.Text = Data.getInstance.xSituations.xSelectedSituation.xBattery.xEfficiencyCharge.ToString();
         }
     }
 }

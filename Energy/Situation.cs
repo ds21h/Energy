@@ -12,7 +12,10 @@ namespace Energy {
 
         private string mName;
         private bool mBusiness;
-        private int mBattery;
+        private int mBatteryCap;
+        private int mEfficiencyCharge;
+        private int mEfficiencyDischarge;
+        private Battery mBattery;
         private string mConnectionLabel;
         private string mProviderLabel;
         private bool mChanged;
@@ -35,17 +38,44 @@ namespace Energy {
             }
         }
 
-        internal int xBattery {
+        internal Battery xBattery {
             get {
                 return mBattery;
             }
+        }
+
+        internal int xBatteryCap {
+            //get {
+            //    return mBatteryCap;
+            //}
             set {
-                if (mBattery != value) {
-                    mBattery = value;
+                if (mBatteryCap != value) {
+                    mBatteryCap = value;
+                    mBattery = new Battery(mBatteryCap, mEfficiencyCharge, mEfficiencyDischarge);
                     mChanged = true;
                 }
             }
-        }   
+        }
+
+        internal int xEfficiencyCharge {
+            set {
+                if (mEfficiencyCharge != value) {
+                    mEfficiencyCharge = value;
+                    mBattery = new Battery(mBatteryCap, mEfficiencyCharge, mEfficiencyDischarge);
+                    mChanged = true;
+                }
+            }
+        }
+
+        internal int xEfficiencyDischarge {
+            set {
+                if (mEfficiencyDischarge != value) {
+                    mEfficiencyDischarge = value;
+                    mBattery = new Battery(mBatteryCap, mEfficiencyCharge, mEfficiencyDischarge);
+                    mChanged = true;
+                }
+            }
+        }
 
         internal string xConnectionLabel {
             get {
@@ -79,20 +109,26 @@ namespace Energy {
         internal Situation(string pName, bool pCreate = false) {
             mName = pName;
             mBusiness = false;
-            mBattery = 0;
+            mBatteryCap = 0;
+            mEfficiencyCharge = 95;
+            mEfficiencyDischarge = 95;
             mConnectionLabel = "";
             mProviderLabel = "";
             mChanged = pCreate;
             sLoadSituation();
+            mBattery = new Battery(mBatteryCap, mEfficiencyCharge, mEfficiencyDischarge);
         }
 
         internal Situation() {
             mName = "";
             mBusiness = false;
-            mBattery = 0;
+            mBatteryCap = 0;
+            mEfficiencyCharge = 95;
+            mEfficiencyDischarge = 95;
             mConnectionLabel = "";
             mProviderLabel = "";
             mChanged = false;
+            mBattery = new Battery(mBatteryCap, mEfficiencyCharge, mEfficiencyDischarge);
         }
 
         private void sLoadSituation() {
@@ -132,8 +168,27 @@ namespace Energy {
                                         break;
                                     }
                                 case "Batterij": {
-                                        if (int.TryParse(bNode.InnerText, out lTemp)) {
-                                            mBattery = lTemp;
+                                        foreach (XmlNode bChildNode in bNode.ChildNodes) {
+                                            switch (bChildNode.Name) {
+                                                case "Capaciteit": {
+                                                        if (int.TryParse(bChildNode.InnerText, out lTemp)) {
+                                                            mBatteryCap = lTemp;
+                                                        }
+                                                        break;
+                                                    }
+                                                case "EffLaden": {
+                                                        if (int.TryParse(bChildNode.InnerText, out lTemp)) {
+                                                            mEfficiencyCharge = lTemp;
+                                                        }
+                                                        break;
+                                                    }
+                                                case "EffOntladen": {
+                                                        if (int.TryParse(bChildNode.InnerText, out lTemp)) {
+                                                            mEfficiencyDischarge = lTemp;
+                                                        }
+                                                        break;
+                                                    }
+                                            }
                                         }
                                         break;
                                     }
@@ -155,6 +210,7 @@ namespace Energy {
         internal void xSaveSituation() {
             XmlDocument lDoc;
             XmlElement lRoot;
+            XmlElement lBattery;
             XmlElement lEntry;
             XmlText lText;
             XmlAttribute lAttribute;
@@ -177,9 +233,22 @@ namespace Energy {
                 lText = lDoc.CreateTextNode(mBusiness.ToString());
                 lEntry.AppendChild(lText);
 
-                lEntry = lDoc.CreateElement("Batterij");
-                lRoot.AppendChild(lEntry);
-                lText = lDoc.CreateTextNode(mBattery.ToString());
+                lBattery = lDoc.CreateElement("Batterij");
+                lRoot.AppendChild(lBattery);
+
+                lEntry = lDoc.CreateElement("Capaciteit");
+                lBattery.AppendChild(lEntry);
+                lText = lDoc.CreateTextNode(mBattery.xCapacity.ToString());
+                lEntry.AppendChild(lText);
+
+                lEntry = lDoc.CreateElement("EffLaden");
+                lBattery.AppendChild(lEntry);
+                lText = lDoc.CreateTextNode(mBattery.xEfficiencyCharge.ToString());
+                lEntry.AppendChild(lText);
+
+                lEntry = lDoc.CreateElement("EffOntladen");
+                lBattery.AppendChild(lEntry);
+                lText = lDoc.CreateTextNode(mBattery.xEfficiencyDischarge.ToString());
                 lEntry.AppendChild(lText);
 
                 lEntry = lDoc.CreateElement("Aansluiting");

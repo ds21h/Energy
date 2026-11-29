@@ -42,7 +42,24 @@
             <Label Content="Contract" HorizontalAlignment="Left" Margin="0,5,0,0" VerticalAlignment="Top"/>
             <ComboBox x:Name="cmbProvider" HorizontalAlignment="Stretch" Margin="20,0,0,0" SelectionChanged="cmbProvider_SelectionChanged"/>
             <Label Content="Batterij" HorizontalAlignment="Left" Margin="0,10,0,0" VerticalAlignment="Top"/>
-            <xctk:IntegerUpDown x:Name="udBattery" Margin="20,0,0,0" AllowTextInput="False" DefaultValue="0" Maximum="20" Minimum="0" ValueChanged="udBattery_ValueChanged" />
+            <Grid Margin="20,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="50"/>
+                </Grid.ColumnDefinitions>
+                <xctk:IntegerUpDown x:Name="udBattery" Margin="0,0,0,0" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" AllowTextInput="False" DefaultValue="0" Maximum="20" Minimum="0" ValueChanged="udBattery_ValueChanged" />
+                <Label Content="Efficiency Laden" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Grid.Row="1" Grid.Column="0"/>
+                <TextBox x:Name="txtEffCharge" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0" Grid.Row="1" TextWrapping="Wrap" Text="95" VerticalAlignment="Top" Width="50" TextChanged="txtEffCharge_TextChanged" LostFocus="txtEffCharge_LostFocus"/>
+                <Label Content="Efficiency Ontladen" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" Grid.Row="2" Grid.Column="0"/>
+                <TextBox x:Name="txtEffDischarge" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0" Grid.Row="2" TextWrapping="Wrap" Text="95" VerticalAlignment="Top" Width="50" TextChanged="txtEffDischarge_TextChanged"/>
+
+            </Grid>
             <Label Content="Aansluiting" HorizontalAlignment="Left" Margin="0,10,0,0" VerticalAlignment="Top"/>
             <ComboBox x:Name="cmbResort" HorizontalAlignment="Stretch" Margin="20,0,0,0" SelectionChanged="cmbResort_SelectionChanged"/>
             <Button x:Name="btnList" Content="Lijst" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,40,0,0" VerticalAlignment="Top" Click="btnList_Click"/>
