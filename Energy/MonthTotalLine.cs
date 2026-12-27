@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Text;
 
 namespace Energy {
-    internal class MonthTotalLine {
+    internal class MonthTotalLine : IMonthTotal {
         private CultureInfo mCulture = new CultureInfo("nl-NL");
 
         MonthTotal mMonthTotal;
@@ -17,14 +17,7 @@ namespace Energy {
 
         public string xMonth {
             get {
-                string lResult;
-
-                if (mMonthTotal.xIsTotal) {
-                   lResult = "Totaal";
-                } else {
-                    lResult = mMonthTotal.xMonth.ToString();    
-                }
-                return lResult;
+                return mMonthTotal.xMonth.ToString();
             }
         }
 
@@ -145,7 +138,7 @@ namespace Energy {
 
         public bool xIsTotal {
             get {
-                return mMonthTotal.xIsTotal;
+                return false;
             }
         }
 

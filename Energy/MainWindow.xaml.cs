@@ -248,7 +248,6 @@ namespace Energy {
                 Data.getInstance.xLoadSituation(cmbFile.SelectedItem.ToString() ?? string.Empty);
                 mSetSituation = true;
                 chkBusiness.IsChecked = Data.getInstance.xSituations.xSelectedSituation.xBusiness;
-//                udBattery.Value = Data.getInstance.xSituations.xSelectedSituation.xBatteryOld;
                 udBattery.Value = (int)Data.getInstance.xSituations.xSelectedSituation.xBattery.xCapacity;
                 txtEffCharge.Text = Data.getInstance.xSituations.xSelectedSituation.xBattery.xEfficiencyCharge.ToString();
                 txtEffDischarge.Text = Data.getInstance.xSituations.xSelectedSituation.xBattery.xEfficiencyDischarge.ToString();

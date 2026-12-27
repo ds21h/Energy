@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Text;
 
 namespace Energy {
-    internal class DayTotalLine {
+    internal class DayTotalLine :IDayTotal {
         private CultureInfo mCulture = new CultureInfo("nl-NL");
 
         DayTotal mDayTotal;
@@ -23,14 +23,7 @@ namespace Energy {
 
         public string xDay {
             get {
-                string lResult;
-
-                if (mDayTotal.xIsTotal) {
-                    lResult = "Totaal";
-                } else {
-                    lResult = mDayTotal.xDay.ToString();
-                }
-                return lResult;
+                return mDayTotal.xDay.ToString();
             }
         }
 
@@ -91,26 +84,12 @@ namespace Energy {
         private double sTotalPriceInVAT {
             get {
                 return (mDayTotal.xConsumedPrice * 1.21) - mDayTotal.xProducedPrice;
-                ;
             }
         }
 
         public string xTotalPriceInVAT {
             get {
                 return sTotalPriceInVAT.ToString("###,##0.000", mCulture);
-            }
-        }
-
-        public string xPriceKWhConsExcl {
-            get {
-                string lResult;
-
-                if (mDayTotal.xConsumedNet == 0) {
-                    lResult = "0,000";
-                } else {
-                    lResult = ((mDayTotal.xConsumedPrice * 1.21) / mDayTotal.xConsumedNet).ToString("###,##0.000", mCulture);
-                }   
-                return lResult;
             }
         }
 

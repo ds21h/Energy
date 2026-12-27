@@ -157,10 +157,11 @@
 
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <ListView x:Name="lstTotals" Margin="10,5,0,5" Style="{DynamicResource lvStyle}" SelectionMode="Extended" Grid.Row="0" Background="{DynamicResource {x:Static SystemColors.InactiveBorderBrushKey}}" Grid.ColumnSpan="1" Grid.Column="0">
         </ListView>
-
+        <Button x:Name="BtnExport" Content="Export" HorizontalAlignment="Right" Margin="0,0,5,5" VerticalAlignment="Top" Grid.Row="1" Click="BtnExport_Click"/>
     </Grid>
 </Page>
